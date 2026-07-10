@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>波見 | 鎌倉 × 九十九里 ライブカメラ</title>
+
+<!-- iOS: ホーム画面に追加した時にアプリらしく起動させるための設定 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="波見">
+<meta name="theme-color" content="#0E2233">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2233;
+    --navy-deep:#081521;
+    --sand:#F3EEE1;
+    --sand-dim:#E8E1CE;
+    --coral:#E1623F;
+    --teal:#3FA79A;
+    --ink:#16232B;
+    --line: rgba(243,238,225,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{background:var(--navy); color-scheme: dark;}
+  html,body{margin:0;padding:0; min-height:100%;}
+  body{
+    background: var(--navy);
+    color: var(--sand);
+    font-family:'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .tabbar{background:var(--navy-deep); border-bottom:1px solid var(--line);}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px 80px; background:var(--navy);}
+
+  /* ---- Header ---- */
+  header{
+    position:relative;
+    padding:56px 20px 40px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 700px 300px at 15% -10%, rgba(63,167,154,0.25), transparent 60%),
+      radial-gradient(ellipse 600px 260px at 100% 0%, rgba(225,98,63,0.18), transparent 60%),
+      var(--navy-deep);
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    color: var(--teal);
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px rgba(225,98,63,0.25);animation:pulse 2.2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(34px,6vw,52px);
+    line-height:1.05;
+    margin:0 0 14px;
+    max-width:640px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic; font-weight:400; color:#D9D2BC;}
+  .sub{
+    max-width:520px;
+    font-size:15px;
+    line-height:1.7;
+    color: #C9C2AE;
+    margin:0;
+  }
+
+  .wave-hero{margin-top:34px; width:100%; height:38px; opacity:.55;}
+
+  /* ---- Tabs ---- */
+  .tabs{
+    display:flex;
+    gap:2px;
+    max-width:860px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+  .tab{
+    flex:1;
+    text-align:center;
+    padding:16px 10px 14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:.06em;
+    background:transparent;
+    color:#8B93A0;
+    border:none;
+    border-bottom:2px solid transparent;
+    cursor:pointer;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .tab .kanji{font-family:'Fraunces',serif; font-size:16px; display:block; margin-bottom:3px; letter-spacing:0; color:inherit;}
+  .tab.active{color:var(--sand); border-bottom-color:var(--coral);}
+  .tab.active .kanji{color:var(--sand);}
+  .tab:hover{color:var(--sand);}
+
+  /* ---- Region intro ---- */
+  .region-intro{
+    padding:34px 0 8px;
+    display:flex; justify-content:space-between; align-items:flex-end; gap:20px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    margin-bottom:8px;
+  }
+  .region-intro h2{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:22px;
+    margin:0 0 6px;
+  }
+  .region-intro p{margin:0; font-size:13px; color:#ADA692; max-width:400px; line-height:1.6;}
+  .region-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:#5FC4B7;
+    text-align:right;
+    line-height:1.8;
+    white-space:nowrap;
+  }
+
+  /* ---- Coastline rail + cards ---- */
+  .coast{position:relative; padding-top:24px;}
+  .coast::before{
+    content:'';
+    position:absolute;
+    left:19px; top:0; bottom:40px;
+    width:1px;
+    background: repeating-linear-gradient(to bottom, rgba(63,167,154,0.5) 0 4px, transparent 4px 9px);
+  }
+  .spot{
+    position:relative;
+    padding-left:54px;
+    margin-bottom:34px;
+  }
+  .spot::before{
+    content:'';
+    position:absolute;
+    left:14px; top:6px;
+    width:11px;height:11px;
+    border-radius:50%;
+    background:var(--navy);
+    border:2px solid var(--coral);
+  }
+  .spot.live::before{background:var(--coral); box-shadow:0 0 0 4px rgba(225,98,63,0.2);}
+
+  .spot-head{
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .spot-name{font-family:'Fraunces',serif; font-weight:600; font-size:19px;}
+  .spot-name .n{font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7C8590; font-weight:400; margin-right:8px;}
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    padding:3px 8px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    color:#CBC5B2;
+    white-space:nowrap;
+  }
+  .badge.wind{color:var(--teal); border-color:rgba(63,167,154,0.35);}
+  .badge.live-tag{color:var(--coral); border-color:rgba(225,98,63,0.4);}
+
+  .card{
+    background: var(--sand);
+    color: var(--ink);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .embed-wrap{position:relative; width:100%; padding-top:56.25%; background:#000;}
+  .embed-wrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+
+  .link-card{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:14px 16px;
+  }
+  .link-card .lc-text{font-size:13.5px; line-height:1.5;}
+  .link-card .lc-provider{color:rgba(22,35,43,0.55); font-size:12px; margin-top:2px;}
+  .link-card a.go{
+    flex-shrink:0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    background: var(--navy);
+    color: var(--sand);
+    padding:9px 14px;
+    border-radius:6px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:background .15s ease;
+  }
+  .link-card a.go:hover{background:var(--coral);}
+
+  .credit{
+    padding:10px 16px;
+    font-size:11.5px;
+    color:rgba(22,35,43,0.5);
+    background:var(--sand-dim);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .credit a{color:var(--ink); text-decoration:underline; text-decoration-color:rgba(22,35,43,0.3);}
+
+  .region{display:none;}
+  .region.active{display:block;}
+
+  footer{
+    margin-top:50px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    font-size:12px;
+    color:rgba(243,238,225,0.4);
+    line-height:1.8;
+  }
+  footer strong{color:#C9C2AE; font-weight:500;}
+
+  /* ---- Sea data strip ---- */
+  .sea-data{
+    display:flex;
+    gap:0;
+    margin-top:12px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    background: rgba(255,255,255,0.02);
+  }
+  .sea-data .cell{
+    flex:1;
+    padding:9px 12px;
+    border-right:1px solid var(--line);
+  }
+  .sea-data .cell:last-child{border-right:none;}
+  .sea-data .cell .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    color:#8B93A0;
+    letter-spacing:.04em;
+    margin-bottom:3px;
+  }
+  .sea-data .cell .value{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--sand);
+    font-weight:500;
+  }
+  .sea-data .cell .value .unit{font-size:10.5px; color:#8B93A0; margin-left:2px; font-weight:400;}
+  .sea-data .cell.wave .value{color:var(--teal);}
+  .sea-data .cell.wind .value{color:var(--coral);}
+  .sea-data.loading .value::after{content:"—";}
+  .sea-data .updated{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    color:#6B7480;
+    text-align:right;
+    margin-top:6px;
+  }
+
+  @media (max-width:520px){
+    .link-card{flex-direction:column; align-items:flex-start;}
+    .link-card a.go{align-self:stretch; text-align:center;}
+    .region-intro{flex-direction:column; align-items:flex-start;}
+    .region-meta{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap" style="padding:0;">
+    <div class="eyebrow"><span class="dot"></span> SURF CAM HUB — SHONAN / KUJUKURI</div>
+    <h1>波見<br><em>鎌倉と九十九里、海の今をひとつの画面で。</em></h1>
+    <p class="sub">由比ヶ浜から七里ヶ浜、片貝から志田下まで。散らばったライブカメラを海岸線の並び順にまとめました。ライブ配信できるものはその場で再生、それ以外は提供元のページへ直接ジャンプします。</p>
+  </div>
+  <svg class="wave-hero" viewBox="0 0 860 40" preserveAspectRatio="none">
+    <path d="M0 20 Q 40 0, 80 20 T 160 20 T 240 20 T 320 20 T 400 20 T 480 20 T 560 20 T 640 20 T 720 20 T 800 20 T 880 20" fill="none" stroke="#3FA79A" stroke-width="1"/>
+  </svg>
+</header>
+
+<div class="tabbar">
+  <div class="tabs">
+    <button class="tab active" data-region="kamakura"><span class="kanji">鎌倉・湘南</span>KAMAKURA / SHONAN</button>
+    <button class="tab" data-region="kujukuri"><span class="kanji">九十九里</span>KUJUKURI</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===================== KAMAKURA ===================== -->
+  <section class="region active" id="kamakura">
+    <div class="region-intro">
+      <div>
+        <h2>鎌倉・七里ヶ浜エリア</h2>
+        <p>稲村ヶ崎から材木座まで、海岸線を北西から南東へ。オフショアは基本的に北〜北西寄り。</p>
+      </div>
+      <div class="region-meta">6 POINTS<br>3 LIVE EMBED</div>
+    </div>
+
+    <div class="coast">
+
+      <div class="spot live" data-lat="35.306" data-lon="139.513">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">01</span>七里ヶ浜（正面〜三浦半島方面）</div>
+          <span class="badge live-tag">● LIVE</span>
+          <span class="badge wind">オフショア：北北東</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="embed-wrap">
+            <iframe src="https://www.youtube.com/embed/pymN-qe13D4?autoplay=0&mute=1" title="七里ヶ浜ライブカメラ" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="credit"><span>提供：H.View camera（YouTube配信）</span><a href="https://www.youtube.com/watch?v=pymN-qe13D4" target="_blank" rel="noopener">元動画を開く ↗</a></div>
+        </div>
+      </div>
+
+      <div class="spot live" data-lat="35.303" data-lon="139.505">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">02</span>七里ヶ浜〜鎌高前（湘南ライブカメラ鎌倉）</div>
+          <span class="badge live-tag">● LIVE</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="embed-wrap">
+            <iframe src="https://www.youtube.com/embed/live_stream?channel=UC7eHoCn-GiPcWgOZyGRzU4Q&autoplay=0&mute=1" title="湘南ライブカメラ鎌倉" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="credit"><span>提供：湘南ライブカメラ鎌倉（YouTube配信・配信休止時は非表示になります）</span><a href="https://www.youtube.com/channel/UC7eHoCn-GiPcWgOZyGRzU4Q/streams" target="_blank" rel="noopener">チャンネルを開く ↗</a></div>
+        </div>
+      </div>
+
+      <div class="spot" data-lat="35.308" data-lon="139.527">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">03</span>稲村ヶ崎</div>
+          <span class="badge">画像／YouTube</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="link-card">
+            <div class="lc-text">姥ヶ谷方面。江ノ島・富士山の見え方チェックにも。<div class="lc-provider">提供：湘南ライブカメラ（旧）</div></div>
+            <a class="go" href="https://www.surfers-ocean.com/%E3%82%B5%E3%83%BC%E3%83%95%E3%82%A3%E3%83%B3%E6%B3%A2%E6%83%85%E5%A0%B1/%E9%8E%8C%E5%80%89/" target="_blank" rel="noopener">見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spot live" data-lat="35.309" data-lon="139.542">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">04</span>由比ヶ浜・材木座海岸</div>
+          <span class="badge live-tag">● LIVE</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="embed-wrap">
+            <iframe src="https://www.youtube.com/embed/hxKBnoLH0uk?autoplay=0&mute=1" title="由比ヶ浜・材木座ライブカメラ" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="credit"><span>提供：ローカス鎌倉 by HviewCam（YouTube配信）</span><a href="https://www.youtube.com/watch?v=hxKBnoLH0uk" target="_blank" rel="noopener">元動画を開く ↗</a></div>
+        </div>
+      </div>
+
+      <div class="spot" data-lat="35.310" data-lon="139.545">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">05</span>由比ヶ浜（滑川河口・防災カメラ）</div>
+          <span class="badge">自動更新画像</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="link-card">
+            <div class="lc-text">波高・潮位の確認に。県の防災カメラなので更新頻度は控えめ。<div class="lc-provider">提供：神奈川県土整備局</div></div>
+            <a class="go" href="https://camera-map.com/kanagawa/kamakurashi/livecam-kamakurakaigan-yuigahama.html" target="_blank" rel="noopener">見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spot" data-lat="35.310" data-lon="139.493">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">06</span>腰越海岸・一本松</div>
+          <span class="badge">YouTube 他</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="link-card">
+            <div class="lc-text">江ノ島寄り。台風・低気圧のウネリが強い日向け。<div class="lc-provider">提供：波通 ほか複数</div></div>
+            <a class="go" href="https://www.surfers-ocean.com/%E6%B9%98%E5%8D%97%E3%82%B5%E3%83%BC%E3%83%95%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%EF%BC%95%EF%BC%92/%E9%8E%8C%E5%80%89%E3%82%A8%E3%83%AA%E3%82%A2/" target="_blank" rel="noopener">見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== KUJUKURI ===================== -->
+  <section class="region" id="kujukuri">
+    <div class="region-intro">
+      <div>
+        <h2>九十九里エリア</h2>
+        <p>片貝から太東岬方面へ南下。一宮・志田下は千葉北でも屈指のクオリティで知られるエリア。</p>
+      </div>
+      <div class="region-meta">6 POINTS<br>外部リンク型</div>
+    </div>
+
+    <div class="coast">
+
+      <div class="spot" data-lat="35.487" data-lon="140.435">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">01</span>片貝</div>
+          <span class="badge wind">オフショア：北西</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="link-card">
+            <div class="lc-text">片貝漁港が北風をブロック。北風の強い日でも入れる場合あり。<div class="lc-provider">提供：BCM 波情報</div></div>
+            <a class="go" href="https://www.surfers-ocean.com/%E3%82%B5%E3%83%BC%E3%83%95%E3%82%A3%E3%83%B3%E6%B3%A2%E6%83%85%E5%A0%B1/%E7%89%87%E8%B2%9D/" target="_blank" rel="noopener">見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spot" data-lat="35.478" data-lon="140.415">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">02</span>一松</div>
+          <span class="badge">YouTube</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="link-card">
+            <div class="lc-text">千葉北の中でも評価の高いポイントのひとつ。<div class="lc-provider">提供：長生村（YouTube配信）</div></div>
+            <a class="go" href="https://www.surfers-ocean.com/%E3%82%B5%E3%83%BC%E3%83%95%E3%82%A3%E3%83%B3%E6%B3%A2%E6%83%85%E5%A0%B1-%E7%84%A1%E6%96%99%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9/%E9%96%A2%E6%9D%B1-%E5%8D%83%E8%91%89/" target="_blank" rel="noopener">見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spot" data-lat="35.410" data-lon="140.373">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">03</span>一宮</div>
+          <span class="badge wind">オフショア：西</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="link-card">
+            <div class="lc-text">サンドバーが安定しやすく通年ハイクオリティ。プロも多数拠点を置くエリア。<div class="lc-provider">提供：波通／BCM／kaijyosaikyo 他</div></div>
+            <a class="go" href="https://www.surfers-ocean.com/%E6%B9%98%E5%8D%97%E3%82%B5%E3%83%BC%E3%83%95%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%EF%BC%95%EF%BC%92/%E4%B8%80%E5%AE%AE%E3%82%A8%E3%83%AA%E3%82%A2/" target="_blank" rel="noopener">見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spot" data-lat="35.394" data-lon="140.360">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">04</span>サンライズ・東浪見</div>
+          <span class="badge">画像</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="link-card">
+            <div class="lc-text">一宮の少し南。志田下と合わせてチェックしたいポイント。<div class="lc-provider">提供：BCM 波情報</div></div>
+            <a class="go" href="https://www.surfers-ocean.com/%E3%82%B5%E3%83%BC%E3%83%95%E3%82%A3%E3%83%B3%E6%B3%A2%E6%83%85%E5%A0%B1/%E4%B8%80%E5%AE%AE/" target="_blank" rel="noopener">見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spot" data-lat="35.388" data-lon="140.358">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">05</span>志田下（釣ヶ崎海岸）</div>
+          <span class="badge wind">カメラ向き：北東〜東</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="link-card">
+            <div class="lc-text">通称「波乗り道場」。東京五輪サーフィン会場、一宮エリアで最もクローズしにくい。<div class="lc-provider">提供：BCM 波情報</div></div>
+            <a class="go" href="https://www.surfers-ocean.com/%E3%82%B5%E3%83%BC%E3%83%95%E3%82%A3%E3%83%B3%E6%B3%A2%E6%83%85%E5%A0%B1/%E5%BF%97%E7%94%B0%E4%B8%8B/" target="_blank" rel="noopener">見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spot" data-lat="35.359" data-lon="140.353">
+        <div class="spot-head">
+          <div class="spot-name"><span class="n">06</span>太東</div>
+          <span class="badge wind">カメラ向き：東</span>
+        </div>
+        <div class="sea-data loading">
+          <div class="cell wave"><div class="label">波高 WAVE</div><div class="value" data-field="waveHeight">…</div></div>
+          <div class="cell wave"><div class="label">波向 SWELL</div><div class="value" data-field="waveDir">…</div></div>
+          <div class="cell wind"><div class="label">風速 WIND</div><div class="value" data-field="windSpeed">…</div></div>
+          <div class="cell wind"><div class="label">風向 DIR</div><div class="value" data-field="windDir">…</div></div>
+        </div>
+        <div class="card">
+          <div class="link-card">
+            <div class="lc-text">九十九里浜の南端に近いポイント。<div class="lc-provider">提供：BCM 波情報</div></div>
+            <a class="go" href="https://www.surfers-ocean.com/%E3%82%B5%E3%83%BC%E3%83%95%E3%82%A3%E3%83%B3%E6%B3%A2%E6%83%85%E5%A0%B1-%E7%84%A1%E6%96%99%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9/%E9%96%A2%E6%9D%B1-%E5%8D%83%E8%91%89/" target="_blank" rel="noopener">見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <strong>このアプリについて</strong> — ここに埋め込まれている映像・リンクはすべて各配信元（湘南ライブカメラ、H.View camera、神奈川県土整備局、BCM波情報、Surfers' Ocean 等）が権利を保有しています。本アプリはそれらを海岸線の並び順に整理して一箇所から辿れるようにしたリンク集です。配信は提供元の都合で予告なく休止・終了する場合があります。<br><br>
+    <strong>波高・波向・風速・風向について</strong> — Open-Meteo Marine/Weather API（沖合の海洋モデル・気象モデルによる推定値、無料・無認証）から取得しています。各スポット沖の座標にもっとも近いモデル格子点の値のため、実際の海岸の体感とはズレることがあります。参考値としてご利用の上、最終判断は現地カメラの映像や公式の波予報と合わせて行ってください。
+  </footer>
+
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const regions = document.querySelectorAll('.region');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      regions.forEach(r => r.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.region).classList.add('active');
+      window.scrollTo({top: 0, behavior:'smooth'});
+    });
+  });
+
+  // ---- Wave / wind data via Open-Meteo (free, no API key) ----
+  const COMPASS = ['北','北北東','北東','東北東','東','東南東','南東','南南東','南','南南西','南西','西南西','西','西北西','北西','北北西'];
+  function toCompass(deg){
+    if (deg === null || deg === undefined || isNaN(deg)) return '—';
+    const i = Math.round(deg / 22.5) % 16;
+    return COMPASS[(i + 16) % 16];
+  }
+
+  async function loadSeaData(){
+    const spots = Array.from(document.querySelectorAll('.spot[data-lat]'));
+    if (!spots.length) return;
+    const lats = spots.map(s => s.dataset.lat).join(',');
+    const lons = spots.map(s => s.dataset.lon).join(',');
+
+    const marineUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${lats}&longitude=${lons}&current=wave_height,wave_direction,wave_period&timezone=Asia%2FTokyo`;
+    const windUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=ms&timezone=Asia%2FTokyo`;
+
+    try {
+      const [marineRes, windRes] = await Promise.all([fetch(marineUrl), fetch(windUrl)]);
+      const marineJson = await marineRes.json();
+      const windJson = await windRes.json();
+
+      // Open-Meteo returns a plain object for 1 location, or an array for multiple locations.
+      const marineArr = Array.isArray(marineJson) ? marineJson : [marineJson];
+      const windArr = Array.isArray(windJson) ? windJson : [windJson];
+
+      spots.forEach((spot, i) => {
+        const box = spot.querySelector('.sea-data');
+        if (!box) return;
+        const m = marineArr[i]?.current;
+        const w = windArr[i]?.current;
+
+        const waveHeight = m?.wave_height;
+        const waveDir = m?.wave_direction;
+        const windSpeed = w?.wind_speed_10m;
+        const windDir = w?.wind_direction_10m;
+
+        const setField = (field, html) => {
+          const el = box.querySelector(`[data-field="${field}"]`);
+          if (el) el.innerHTML = html;
+        };
+
+        setField('waveHeight', (waveHeight ?? waveHeight === 0) ? `${waveHeight.toFixed(1)}<span class="unit">m</span>` : '—');
+        setField('waveDir', (waveDir !== undefined && waveDir !== null) ? `${toCompass(waveDir)}<span class="unit">${Math.round(waveDir)}°</span>` : '—');
+        setField('windSpeed', (windSpeed ?? windSpeed === 0) ? `${windSpeed.toFixed(1)}<span class="unit">m/s</span>` : '—');
+        setField('windDir', (windDir !== undefined && windDir !== null) ? `${toCompass(windDir)}<span class="unit">${Math.round(windDir)}°</span>` : '—');
+
+        box.classList.remove('loading');
+
+        const time = marineArr[i]?.current?.time;
+        if (time) {
+          let stamp = box.parentElement.querySelector('.updated');
+          if (!stamp) {
+            stamp = document.createElement('div');
+            stamp.className = 'updated';
+            box.insertAdjacentElement('afterend', stamp);
+          }
+          const d = new Date(time);
+          stamp.textContent = `更新: ${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')} 時点の推定値`;
+        }
+      });
+    } catch (err) {
+      document.querySelectorAll('.sea-data').forEach(box => {
+        box.querySelectorAll('.value').forEach(v => v.textContent = '取得失敗');
+        box.classList.remove('loading');
+      });
+      console.error('sea data fetch failed', err);
+    }
+  }
+
+  loadSeaData();
+  setInterval(loadSeaData, 15 * 60 * 1000); // refresh every 15 min
+</script>
+
+</body>
+</html>
